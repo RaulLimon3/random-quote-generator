@@ -14,9 +14,7 @@ const getRandomQuote = async () => {
         if (!response.ok) {
             throw new Error(`Error HTTP: ${response.status}`);
         }
-        const data = await response.json();
-        console.log(data);
-        handleQuoteData(data);
+        return await response.json();
     } catch (error) {
         console.log('Error: ', error);
     }
@@ -28,21 +26,21 @@ const getAuthor = async () => {
         if (!response.ok) {
             throw new Error(`Error HTTP: ${response.status}`);
         }
-        const data = await response.json();
-        console.log(data);
-        handleAuthorData(data);
+        return await response.json();
     } catch (error) {
         console.log('Error: ', error);
     }
 };
 
-const handleQuoteData = ({text, author_id}) => {
-    // Logic
+const handleQuote = async () => {
+    const quoteData = await getRandomQuote();
+    const authorData = await getAuthor();
+    const authorName = authorData.find(author => author.id === quoteData.author_id);
+    return {
+        quote: quoteData.text,
+        author: authorName.name
+    };
 };
 
-const handleAuthorData = (authors) => {
-    // Logic
-};
-
-getRandomQuote();
-getAuthor();
+const quoteInfo = await handleQuote();
+console.log(quoteInfo);
