@@ -11,18 +11,27 @@ const generateQuote = document.getElementById('generateQuote');
 const getQuoteData = async () => {
     try {
         const [authors, quote] = await Promise.all([
-            fetch(API_AUTHORS).then(res => res.json()),
-            fetch(API_RANDOM_QUOTES).then(res => res.json())
+            getJson(API_AUTHORS),
+            getJson(API_RANDOM_QUOTES)
         ]);
         handleQuote(authors, quote);
     } catch (error) {
-        console.log('Error: ', error);
+        setQuote('', 'Unable to load a quote');
     }
 };
 
+const getJson = async (url) => {
+    const response = await fetch(url);
+    if (!response.ok) {
+        throw new Error(`Error ${response.status} in ${url}`);
+    }
+    return response.json();
+};
+
 const handleQuote = (authors, {text, author_id}) => {
-    const authorName = authors.find(author => author.id === author_id);
-    setQuote(authorName.name, text);
+    const author = authors.find(author => author.id === author_id);
+    const authorName = author?.name || 'Unknown';
+    setQuote(authorName, text);
 };
 
 const setQuote = (author, quote) => {
