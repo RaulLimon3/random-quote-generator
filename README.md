@@ -6,7 +6,7 @@ A responsive web app that displays random quotes and their authors using the Pos
 
 ## 🚀 Live Demo
 
-**Coming soon**
+🔗  [JavaScript Version](https://random-quote-generator-js-chi.vercel.app)
 
 ---
 
