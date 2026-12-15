@@ -1,9 +1,20 @@
+@import url('./css/fonts.css');
 @import 'tailwindcss';
-@import url('./css/resets.css');
-@import 'normalize.css';
 
-#root {
-    width: 100dvw;
-    height: 100dvh;
-    padding: 16px;
+@theme {
+    --font-andika: 'Andika', sans-serif;
+    --font-italianno: 'Italianno', cursive;
+}
+
+@layer base {
+    html {
+        font-size: 16px;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        background: #e0e1dd;
+        color: #333;
+    }
 }
