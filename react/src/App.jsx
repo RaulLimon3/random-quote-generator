@@ -4,7 +4,9 @@ import { Quote, RefreshCcw } from "lucide-react";
 function App() {
   return (
     <main className="w-full h-full flex flex-col gap-2">
-      <h1 className="m-0 text-center font-andika font-bold text-[2em]">Random Quote Generator</h1>
+      <h1 className="m-0 text-center font-andika font-bold text-[2em]">
+        Random Quote Generator
+      </h1>
       <div className="w-full flex-1 flex justify-center items-center">
         <div className="w-full max-w-120 bg-[#0D1B2A] text-white p-3 border-[5px] border-solid border-[#778DA9] rounded-xl">
           <div className="w-full flex flex-col gap-4">
@@ -21,7 +23,29 @@ function App() {
               </blockquote>
             </div>
             <div className="w-full md:flex md:justify-end">
-              <button type="button" className="w-full bg-[#E0E1DD] text-[#1B263B] font-bold flex justify-center items-center px-4 py-2 rounded-lg gap-2 md:w-auto">
+              <button
+                type="button"
+                className="w-full 
+                bg-[#E0E1DD] 
+                hover:bg-[#778DA9]
+                text-[#1B263B] 
+                hover:text-[#E0E1DD]
+                transition-[background,transform]
+                duration-300
+                ease-in-out
+                active:duration-100
+                active:bg-[#415A77]
+                font-bold 
+                flex 
+                justify-center 
+                items-center 
+                px-4 
+                py-2 
+                rounded-lg 
+                gap-2 
+                md:w-auto
+                cursor-pointer"
+              >
                 <RefreshCcw aria-hidden="true" />
                 <span>New quote</span>
               </button>
