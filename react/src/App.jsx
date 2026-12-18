@@ -1,21 +1,51 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 import { Quote, RefreshCcw } from "lucide-react";
 
-function App() {
-  const [randomQuote, setRandomQuote] = useState('');
+const getQuoteData = async () => {
+    const [authors, quote] = await Promise.all([
+      getJson("https://www.positive-api.online/authors"),
+      getJson("https://www.positive-api.online/phrase"),
+    ]);
+    const author = authors.find((author) => author.id === quote.author_id);
+    return {
+      text: quote.text,
+      author: author?.name || "Unknown",
+    };
+};
 
-  const getRandomQuote = async () => {
+const getJson = async (url) => {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Error HTTP: ${response.status} in ${url}`);
+  return response.json();
+};
+
+function App() {
+  const [quoteData, setQuoteData] = useState({
+    text: "",
+    author: "",
+  });
+
+  const handleQuoteData = async () => {
     try {
-      const response = await fetch("https://www.positive-api.online/phrase");
-      if (!response.ok) throw new Error(`Error: ${response.status}`);
-      const data = await response.json();
-      console.log(data.text);
-      setRandomQuote(data.text)
+      const data = await getQuoteData();
+      setQuoteData(data);
     } catch (error) {
-      console.log(error);
+      console.error("Error:", error);
     }
   };
+
+  useEffect(() => {
+    let ignore = false;
+
+    getQuoteData().then(data => {
+      if(!ignore) setQuoteData(data)
+    }).catch(error => console.error('Error: ', error));
+
+    return () => {
+      ignore = true;
+    }
+  }, []);
 
   return (
     <main className="w-full h-full flex flex-col gap-2">
@@ -28,11 +58,9 @@ function App() {
             <div className="flex gap-2">
               <Quote aria-hidden="true" />
               <blockquote className="flex-1 flex flex-col gap-2 font-italianno font-normal p-1">
-                <p>
-                  {randomQuote}
-                </p>
+                <p>{quoteData.text}</p>
                 <footer>
-                  - <span className="font-bold">Lorem, ipsum.</span>
+                  - <span className="font-bold">{quoteData.author}</span>
                 </footer>
               </blockquote>
             </div>
@@ -59,7 +87,7 @@ function App() {
                 gap-2 
                 md:w-auto
                 cursor-pointer"
-                onClick={getRandomQuote}
+                onClick={handleQuoteData}
               >
                 <RefreshCcw aria-hidden="true" />
                 <span>New quote</span>
