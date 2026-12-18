@@ -1,7 +1,22 @@
+import { useState } from "react";
 import "./App.css";
 import { Quote, RefreshCcw } from "lucide-react";
 
 function App() {
+  const [randomQuote, setRandomQuote] = useState('');
+
+  const getRandomQuote = async () => {
+    try {
+      const response = await fetch("https://www.positive-api.online/phrase");
+      if (!response.ok) throw new Error(`Error: ${response.status}`);
+      const data = await response.json();
+      console.log(data.text);
+      setRandomQuote(data.text)
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   return (
     <main className="w-full h-full flex flex-col gap-2">
       <h1 className="m-0 text-center font-andika font-bold text-[2em]">
@@ -14,8 +29,7 @@ function App() {
               <Quote aria-hidden="true" />
               <blockquote className="flex-1 flex flex-col gap-2 font-italianno font-normal p-1">
                 <p>
-                  Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-                  Officiis, consequuntur?
+                  {randomQuote}
                 </p>
                 <footer>
                   - <span className="font-bold">Lorem, ipsum.</span>
@@ -45,6 +59,7 @@ function App() {
                 gap-2 
                 md:w-auto
                 cursor-pointer"
+                onClick={getRandomQuote}
               >
                 <RefreshCcw aria-hidden="true" />
                 <span>New quote</span>
