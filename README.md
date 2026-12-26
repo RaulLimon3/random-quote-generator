@@ -53,6 +53,17 @@ This project is part of my frontend learning journey. I built the current versio
 - [Lucide](https://lucide.dev/)
 - [Positive API](https://www.positive-api.online/)
 
+### React
+
+- HTML
+- CSS
+- [React](https://react.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Vite](https://vite.dev/)
+- [Lucide React](https://lucide.dev/guide/packages/lucide-react)
+- [Positive API](https://www.positive-api.online/)
+- Normalize.css
+
 ---
 
 ## 📁 Project Structure
@@ -85,6 +96,32 @@ random-quote-generator/
 │   ├── index.html
 │   ├── package.json
 │   └── .gitignore
+├── react/
+│   ├── public/
+│   │   ├── android-chrome-192x192.png
+│   │   ├── android-chrome-512x512.png
+│   │   ├── apple-touch-icon.png
+│   │   ├── favicon-16x16.png
+│   │   ├── favicon-32x32.png
+│   │   ├── favicon.ico
+│   │   └── site.webmanifest
+│   ├── src/
+│   │   ├── assets/fonts/
+│   │   │   ├── Andika/
+│   │   │   └── Italianno/
+│   │   ├── css/
+│   │   │   ├── fonts.css
+│   │   │   ├── resets.css
+│   │   │   └── skeletonLoader.css
+│   │   ├── App.css
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   └── vite.config.js
 ├── .gitignore
 └── README.md
 ```
@@ -102,13 +139,18 @@ random-quote-generator/
 - Update the DOM with data received from an API.
 - Display loading and error states.
 
+### React
+
+- Build the interface using reusable React components and JSX.
+- Apply responsive styles using Tailwind CSS utility classes.
+- Use `lucide-react` to add icons to the interface.
+
 ---
 
 ## 🔮 Future Improvements
 
-- Build a React version of the project.
-- Add animations to quote changes
-- Use Tailwind CSS to style the React version.
+- Display a clear, user-friendly error message if a request fails.
+- Refine the visual design and polish the user experience.
 
 ---
 
@@ -144,6 +186,33 @@ random-quote-generator/
 ```bash
    npm run dev
 ```
+
+### React
+
+1. Clone the repository:
+
+```bash
+   git clone https://github.com/RaulLimon3/random-quote-generator.git
+```
+
+2. Navigate to the React project:
+
+```bash
+   cd random-quote-generator/react
+```
+
+3. Install dependencies:
+
+```bash
+   npm install
+```
+
+4. Start the development server:
+
+```bash
+   npm run dev
+```
+
 ---
 
 ## 👨‍💻 Author
