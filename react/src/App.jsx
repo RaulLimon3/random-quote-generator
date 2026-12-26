@@ -1,17 +1,18 @@
 import { useEffect, useState } from "react";
 import "./App.css";
+import "./css/skeletonLoader.css";
 import { Quote, RefreshCcw } from "lucide-react";
 
 const getQuoteData = async () => {
-    const [authors, quote] = await Promise.all([
-      getJson("https://www.positive-api.online/authors"),
-      getJson("https://www.positive-api.online/phrase"),
-    ]);
-    const author = authors.find((author) => author.id === quote.author_id);
-    return {
-      text: quote.text,
-      author: author?.name || "Unknown",
-    };
+  const [authors, quote] = await Promise.all([
+    getJson("https://www.positive-api.online/authors"),
+    getJson("https://www.positive-api.online/phrase"),
+  ]);
+  const author = authors.find((author) => author.id === quote.author_id);
+  return {
+    text: quote.text,
+    author: author?.name || "Unknown",
+  };
 };
 
 const getJson = async (url) => {
@@ -25,26 +26,44 @@ function App() {
     text: "",
     author: "",
   });
+  const [loading, setLoading] = useState(true);
 
   const handleQuoteData = async () => {
+    setLoading(true);
     try {
       const data = await getQuoteData();
       setQuoteData(data);
     } catch (error) {
       console.error("Error:", error);
+    } finally {
+      setLoading(false);
     }
   };
 
   useEffect(() => {
     let ignore = false;
 
-    getQuoteData().then(data => {
-      if(!ignore) setQuoteData(data)
-    }).catch(error => console.error('Error: ', error));
+    const fetchQuote = async () => {
+      try {
+        const data = await getQuoteData();
+
+        if (!ignore) {
+          setQuoteData(data);
+        }
+      } catch (error) {
+        console.error("Error:", error);
+      } finally {
+        if (!ignore) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchQuote();
 
     return () => {
       ignore = true;
-    }
+    };
   }, []);
 
   return (
@@ -58,8 +77,10 @@ function App() {
             <div className="flex gap-2">
               <Quote aria-hidden="true" />
               <blockquote className="flex-1 flex flex-col gap-2 font-italianno font-normal p-1">
-                <p>{quoteData.text}</p>
-                <footer>
+                <p className={loading ? "skeleton skeleton-quote" : ""}>
+                  {quoteData.text}
+                </p>
+                <footer className={loading ? "skeleton skeleton-author" : ""}>
                   - <span className="font-bold">{quoteData.author}</span>
                 </footer>
               </blockquote>
